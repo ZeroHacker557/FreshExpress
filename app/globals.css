@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+/* Manual dark mode: `.dark` on <html>, set by the inline theme script in layout.tsx.
+   The script also honours prefers-color-scheme on first visit. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ *
+ *  DESIGN TOKENS — Fresh Express
+ *  Single source of truth. Nothing below this block hardcodes a colour.
+ * ------------------------------------------------------------------ */
+@theme {
+  /* Brand ------------------------------------------------------------ */
+  --color-ink: #0e1b14; /* near-black green — all body text */
+  --color-ink-70: #46574e;
+  --color-ink-50: #6f7d75;
+  --color-green: #14a05a; /* brand green — graphics, icons, large shapes */
+  /* Filled buttons need white text at 4.5:1. White on --color-green is only
+     3.38:1, so text-bearing green surfaces use this darker green (5.4:1). */
+  --color-green-cta: #0e7a45;
+  --color-green-deep: #0b5a34; /* hover, dark anchor section, green TEXT */
+  --color-green-ink: #073b22; /* deepest — text on lime */
+  --color-lime: #c6f24e; /* "AI / smart" signal + focus ring */
+  --color-citrus: #ff7a29; /* single warm accent, max 2 per viewport */
+  /* Citrus for TEXT: #ff7a29 on cream is 2.7:1. This one is 4.8:1. */
+  --color-citrus-ink: #c2410c;
+  --color-cream: #fbf9f4; /* page background — never pure white */
+  --color-paper: #ffffff; /* cards */
+
+  /* Semantic surfaces (flip in dark mode via the :root overrides below) */
+  --color-surface: var(--color-cream);
+  --color-surface-raised: var(--color-paper);
+  --color-body: var(--color-ink);
+  --color-muted: var(--color-ink-70);
+  --color-hairline: color-mix(in oklab, var(--color-ink) 8%, transparent);
+
+  /* Type -------------------------------------------------------------- */
+  --font-display: var(--font-bricolage), var(--font-manrope), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid display scale */
+  --text-d1: clamp(2.25rem, 4.4vw, 3.75rem);
+  --text-d1--line-height: 0.95;
+  --text-d1--letter-spacing: -0.04em;
+  --text-d2: clamp(1.875rem, 3.4vw, 3rem);
+  --text-d2--line-height: 1.05;
+  --text-d2--letter-spacing: -0.035em;
+  --text-d3: clamp(1.625rem, 2.6vw, 2.25rem);
+  --text-d3--line-height: 1.1;
+  --text-d3--letter-spacing: -0.03em;
+  --text-lead: clamp(1rem, 1.1vw, 1.1875rem);
+  --text-lead--line-height: 1.55;
+
+  /* Form -------------------------------------------------------------- */
+  --radius-card: 24px;
+  --radius-card-lg: 28px;
+  --radius-tile: 20px;
+
+  --shadow-soft: 0 24px 60px -20px rgb(14 27 20 / 0.18);
+  --shadow-lift: 0 34px 80px -24px rgb(14 27 20 / 0.26);
+  --shadow-phone: 0 60px 120px -40px rgb(7 59 34 / 0.45);
+
+  /* Motion ------------------------------------------------------------ */
+  --ease-brand: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Rhythm ------------------------------------------------------------ */
+  --spacing-section: 3.5rem; /* 56px mobile  */
+  --spacing-section-lg: 5.5rem; /* 88px desktop */
+  --container-page: 1280px;
+}
+
+/* Dark palette — designed, not auto-inverted. -------------------------- */
+:root {
+  color-scheme: light;
+}
+:where(.dark) {
+  color-scheme: dark;
+  --color-surface: #08120d;
+  --color-surface-raised: #0f1f17;
+  --color-body: #eef4ef;
+  --color-muted: #9fb2a6;
+  --color-hairline: color-mix(in oklab, #eef4ef 12%, transparent);
+  --color-green: #2fc077; /* lifted for contrast on dark surfaces */
+  --color-green-deep: #0b3d25;
+}
+
+/* ------------------------------------------------------------------ *
+ *  BASE
+ * ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip; /* guarantees no horizontal scrollbar from bleeds */
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  /* Bricolage Grotesque has no Cyrillic — the Russian locale falls back to
+     Manrope ExtraBold for display type. Deliberate, not accidental. */
+  :lang(ru) h1,
+  :lang(ru) h2,
+  :lang(ru) h3,
+  :lang(ru) h4,
+  :lang(ru) .font-display {
+    font-family: var(--font-sans);
+    font-weight: 800;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-green-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  /* On light surfaces lime alone is too low-contrast as a ring: pair it. */
+  .focus-ring-dark:focus-visible {
+    outline-color: var(--color-green-deep);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ *  UTILITIES
+ * ------------------------------------------------------------------ */
+@utility container-page {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 3rem;
+  }
+}
+
+/* 2–3% noise overlay on light sections */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Hand-drawn underline that survives line wrapping: it tiles under every line
+   of the span instead of being one absolutely positioned stroke. */
+@utility brush-underline {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10'%3E%3Cpath d='M1 7c8-3.2 15-3.2 23 0s15 3.2 23 0' fill='none' stroke='%23FF7A29' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: 1.6em 0.3em;
+  padding-bottom: 0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@utility hairline {
+  border: 1px solid var(--color-hairline);
+}
+
+/* Marquee (trust strip) */
+@keyframes fx-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@utility marquee-track {
+  animation: fx-marquee 38s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Caret for the AI demo */
+@keyframes fx-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@utility caret {
+  animation: fx-caret 1s steps(1) infinite;
+}
+
+/* Slow float for the produce orbit */
+@keyframes fx-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 3deg));
+  }
+}
+@utility floaty {
+  animation: fx-float 7s var(--ease-brand) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Duotone treatment so PLACEHOLDER photography still reads on-brand. */
+@utility duotone {
+  filter: grayscale(1) contrast(1.05);
+  mix-blend-mode: luminosity;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
