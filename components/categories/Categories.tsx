@@ -36,8 +36,9 @@ function Tile({ title, note, src, className, sizes, Icon, index }: TileProps) {
         />
 
         {/* A plate behind the mark so the green illustration reads against
-            any photo, light or dark. */}
-        <span className="absolute top-4 right-4 grid size-14 place-items-center rounded-2xl bg-cream/92 shadow-[0_12px_24px_-10px_rgb(7_59_34/0.6)] backdrop-blur-sm transition-transform duration-500 ease-(--ease-brand) group-hover:-translate-y-1">
+            any photo, light or dark. Hidden on mobile: the tiles are too
+            small there for a 56px badge not to look like clutter. */}
+        <span className="absolute top-4 right-4 hidden size-14 place-items-center rounded-2xl bg-cream/92 shadow-[0_12px_24px_-10px_rgb(7_59_34/0.6)] backdrop-blur-sm transition-transform duration-500 ease-(--ease-brand) group-hover:-translate-y-1 sm:grid">
           <Icon className="size-9" />
         </span>
 

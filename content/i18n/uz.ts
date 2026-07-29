@@ -26,16 +26,24 @@ export const uz = {
     placeholder: "Toʻldirilishi kerak",
     demo: "Namuna",
     scroll: "Pastga",
+    switcher: {
+      label: "Sayt boʻlimi",
+      app: "Ilovamiz",
+      appShort: "Ilova",
+      business: "Restoran va bizneslar",
+      businessShort: "Biznes",
+    },
     appStore: "App Store’dan yuklab olish",
     googlePlay: "Google Play’dan yuklab olish",
   },
 
+  /** Ordered exactly as the sections appear down the page. */
   nav: {
-    features: "Imkoniyatlar",
     ai: "AI yordamchi",
     how: "Qanday ishlaydi",
+    features: "Imkoniyatlar",
     business: "Biznes uchun",
-    partner: "Hamkorlik",
+    partner: "Kuryerlik",
   },
 
   hero: {
@@ -78,9 +86,9 @@ export const uz = {
       },
     ],
     voice: {
-      recording: "Tinglayapman…",
-      label: "Ovozli xabar",
-      replyHint: "Ovoz bilan javob beradi",
+      assistantRole: "sizning yordamchingiz",
+      ready: "Ovoz tayyor",
+      composer: "Xabar yozish",
     },
     greeting: "Assalomu alaykum! Bugun nima kerak?",
     tryLabel: "Sinab koʻring:",
@@ -95,10 +103,10 @@ export const uz = {
         reply:
           "6 kishilik osh uchun roʻyxat tuzdim. Guruch va sabzini bugungi yangi partiyadan tanladim.",
         items: [
-          { name: "Devzira guruch", qty: "2 kg" },
-          { name: "Mol goʻshti", qty: "1 kg" },
-          { name: "Sabzi", qty: "1,5 kg" },
-          { name: "Piyoz", qty: "1 kg" },
+          { name: "Devzira guruch", qty: "2 kg", price: "28 000" },
+          { name: "Mol goʻshti", qty: "1 kg", price: "95 000" },
+          { name: "Sabzi", qty: "1,5 kg", price: "8 500" },
+          { name: "Piyoz", qty: "1 kg", price: "6 000" },
         ],
         toast: "4 ta mahsulot savatga qoʻshildi",
       },
@@ -109,10 +117,10 @@ export const uz = {
         reply:
           "Nonushta, tushlik va kechki ovqatga yetadigan roʻyxat tayyor. Tez buziladiganlarini alohida ajratdim.",
         items: [
-          { name: "Tuxum", qty: "20 dona" },
-          { name: "Sut", qty: "3 l" },
-          { name: "Tovuq filesi", qty: "2 kg" },
-          { name: "Pomidor", qty: "2 kg" },
+          { name: "Tuxum", qty: "20 dona", price: "32 000" },
+          { name: "Sut", qty: "3 l", price: "36 000" },
+          { name: "Tovuq filesi", qty: "2 kg", price: "78 000" },
+          { name: "Pomidor", qty: "2 kg", price: "28 000" },
         ],
         toast: "18 ta mahsulot savatga qoʻshildi",
       },
@@ -123,9 +131,9 @@ export const uz = {
         reply:
           "Yaqin doʻkonlardagi narxlarni solishtirdim va 3 ta mahsulotni arzonroq muqobiliga almashtirdim.",
         items: [
-          { name: "Paxta yogʻi", qty: "5 l" },
-          { name: "Un, oliy nav", qty: "10 kg" },
-          { name: "Shakar", qty: "2 kg" },
+          { name: "Paxta yogʻi", qty: "5 l", price: "89 000" },
+          { name: "Un, oliy nav", qty: "10 kg", price: "62 000" },
+          { name: "Shakar", qty: "2 kg", price: "24 000" },
         ],
         toast: "Savat yangilandi",
       },
@@ -179,19 +187,27 @@ export const uz = {
 
   how: {
     eyebrow: "Qanday ishlaydi",
-    title: "Uch qadam — tamom",
+    title: "Besh qadam — tamom",
     steps: [
       {
-        title: "Tanlang",
-        text: "Kategoriyalardan tanlang yoki qidiruvga mahsulot nomini yozing.",
+        title: "Roʻyxatdan oʻting",
+        text: "Telefon raqamingiz orqali bir daqiqada kirasiz.",
       },
       {
-        title: "AI yordam beradi",
-        text: "Nimadir esdan chiqdimi? Yordamchiga ayting — roʻyxatni oʻzi toʻldiradi.",
+        title: "Kategoriyani tanlang",
+        text: "Meva-sabzavotdan uy-roʻzgʻorgacha — hammasi bir joyda.",
       },
       {
-        title: "Eshigingizgacha",
-        text: "Kuryer yoʻlga chiqadi, xaritada real vaqtda kuzatib turasiz.",
+        title: "AI bilan gaplashing",
+        text: "Ovozli ayting — yordamchi savatni oʻzi toʻldiradi.",
+      },
+      {
+        title: "Buyurtma bering",
+        text: "Manzil va toʻlov usulini tanlab tasdiqlaysiz.",
+      },
+      {
+        title: "Eshigingizda",
+        text: "Kuryer yoʻlga chiqadi, xaritada kuzatib turasiz.",
       },
     ],
   },
@@ -264,6 +280,132 @@ export const uz = {
     ],
     clientsLabel: "Kimlar bilan ishlaymiz",
     note: "Arizani koʻrib chiqib, ish kuni ichida oʻzimiz bogʻlanamiz.",
+    meta: {
+      title: "Restoran va bizneslar uchun taʼminot",
+      description:
+        "Restoran, kafe, mehmonxona, xususiy maktab va boshqa bizneslarni har kuni mahsulot bilan taʼminlaymiz. Ulgurji narx, jadval boʻyicha yetkazish, rasmiy shartnoma.",
+    },
+    nav: {
+      supply: "Assortiment",
+      clients: "Mijozlar",
+      how: "Qanday ishlaymiz",
+      why: "Nega biz",
+      about: "Biz haqimizda",
+    },
+    heroBadges: ["Har kuni yetkazamiz", "Ulgurji narx", "Rasmiy shartnoma"],
+    supply: {
+      eyebrow: "Assortiment",
+      title: "Oshxonangizga kerak boʻlgan hamma narsa",
+      sub: "Bitta taʼminotchi, bitta hisob-faktura, bitta yetkazish. Oʻnta yetkazuvchi bilan gaplashish shart emas.",
+      items: [
+        {
+          title: "Meva-sabzavot",
+          text: "Har kuni ertalab bozordan, kerakli hajmda — qutida yoki qopda.",
+        },
+        {
+          title: "Goʻsht va baliq",
+          text: "Qassobdan toʻgʻridan-toʻgʻri, sovutgichli transportda.",
+        },
+        {
+          title: "Sut mahsulotlari",
+          text: "Sut, qaymoq, tvorog, pishloq va sariyogʻ — sovuq zanjir buzilmaydi.",
+        },
+        {
+          title: "Non va un mahsulotlari",
+          text: "Tandir non, lavash, un va tayyor xamir.",
+        },
+        {
+          title: "Bakaleya",
+          text: "Guruch, makaron, yogʻ, shakar va ziravorlar — qop va yashiklarda.",
+        },
+        {
+          title: "Ichimliklar",
+          text: "Suv, sharbat va gazli ichimliklar — yashikda, ombor narxida.",
+        },
+        {
+          title: "Uy-roʻzgʻor va tozalash",
+          text: "Salfetka, paket, yuvish vositalari va bir martalik idishlar.",
+        },
+        {
+          title: "Roʻyxatda yoʻqmi?",
+          text: "Ayting — topamiz. Doimiy mijozlar uchun alohida pozitsiyalarni ham olib kelamiz.",
+        },
+      ],
+    },
+    clients: {
+      eyebrow: "Mijozlarimiz",
+      title: "Faqat restoranlar emas",
+      sub: "Oshxonasi bor har qanday tashkilot bilan ishlaymiz — kichik choyxonadan mehmonxonagacha.",
+    },
+    howSupply: {
+      eyebrow: "Jarayon",
+      title: "Arizadan birinchi yetkazishgacha",
+      steps: [
+        {
+          title: "Ariza qoldirasiz",
+          text: "Formani toʻldirasiz yoki shunchaki qoʻngʻiroq qilasiz.",
+        },
+        {
+          title: "Narxlarni yuboramiz",
+          text: "Menejer bogʻlanadi va hajmingizga qarab narxlar roʻyxatini beradi.",
+        },
+        {
+          title: "Shartnoma tuzamiz",
+          text: "Rasmiy shartnoma, toʻlov shartlari va hujjatlar kelishiladi.",
+        },
+        {
+          title: "Jadvalni belgilaymiz",
+          text: "Qaysi kunlari va soat nechada kelishimizni oʻzingiz aytasiz.",
+        },
+        {
+          title: "Yetkazib beramiz",
+          text: "Belgilangan vaqtda, hujjatlari bilan birga. Keyingisi — avtomatik.",
+        },
+      ],
+    },
+    why: {
+      eyebrow: "Nega Fresh Express",
+      title: "Taʼminotni boshqarish oson boʻlishi kerak",
+      items: [
+        {
+          title: "Bitta raqam, bitta hisob",
+          text: "Oʻnta yetkazuvchi oʻrniga bitta taʼminotchi va bitta hisob-faktura.",
+        },
+        {
+          title: "Hajmga qarab narx",
+          text: "Buyurtma hajmi oshgani sayin narx tushadi — shartnomada aniq yoziladi.",
+        },
+        {
+          title: "Rasmiy hujjatlar",
+          text: "Shartnoma, hisob-faktura va buxgalteriya uchun toʻliq paket.",
+        },
+        {
+          title: "Ertalabki yetkazish",
+          text: "Ish boshlanishidan oldin keltiramiz — oshxona boʻsh qolmaydi.",
+        },
+        {
+          title: "Yangilik nazorati",
+          text: "Mahsulot talabga javob bermasa — oʻsha yerda qaytarasiz.",
+        },
+        {
+          title: "Shaxsiy menejer",
+          text: "Bitta odam bilan ishlaysiz, har safar qaytadan tushuntirmaysiz.",
+        },
+      ],
+    },
+    about: {
+      eyebrow: "Biz haqimizda",
+      title: "Taʼminot — bizning alohida yoʻnalishimiz",
+      body: [
+        "Fresh Express ikki yoʻnalishda ishlaydi. Birinchisi — aholi uchun mobil ilova. Ikkinchisi, siz hozir koʻrayotgan yoʻnalish — bizneslar uchun ulgurji taʼminot. Ular alohida jamoalar, alohida logistika.",
+        "Mahsulotlarni bevosita bozor va ishlab chiqaruvchilardan olamiz. Oradagi ortiqcha vositachilar yoʻq — shuning uchun narx ham, sifat ham nazoratimizda.",
+        "Bugun restoran, kafe, mehmonxona, xususiy maktab va katering oshxonalari biz bilan ishlaydi. Ularning roʻyxatini yuqorida koʻrdingiz.",
+      ],
+    },
+    finalCta: {
+      title: "Bugun ariza qoldiring — ertaga narxlarni bilasiz",
+      sub: "Menejerimiz ish kuni ichida bogʻlanadi va narxlar roʻyxatini yuboradi.",
+    },
     form: {
       title: "Ariza qoldiring",
       sub: "Maʼlumotlarni toʻldiring — menejerimiz narxlar roʻyxati bilan bogʻlanadi.",
@@ -320,6 +462,135 @@ export const uz = {
       "Fresh Express ilovasi ochilgan telefon, atrofida pomidor, sabzi, sut va boshqa yangi mahsulotlar",
   },
 
+  pages: {
+    about: {
+      title: "Biz haqimizda",
+      intro:
+        "Fresh Express — ikki yoʻnalishda ishlaydigan kompaniya: aholi uchun mobil yetkazib berish ilovasi va bizneslar uchun ulgurji taʼminot.",
+      blocks: [
+        {
+          heading: "Nima qilamiz",
+          body: [
+            "Mobil ilovamiz orqali odamlar bozor va doʻkonlardagi mahsulotlarni buyurtma qiladi. Ilovada AI yordamchi bor — u bilan oʻz tilingizda ovozli gaplashasiz, u savatni toʻldiradi va buyurtmani rasmiylashtiradi.",
+            "Bundan tashqari restoran, kafe, mehmonxona, xususiy maktab va boshqa bizneslarni ulgurji narxda mahsulot bilan taʼminlaymiz. Bu yoʻnalish ilovadan alohida ishlaydi.",
+          ],
+        },
+        {
+          heading: "Nega Fresh Express",
+          body: [
+            "Bozorga chiqish, narx solishtirish va yukni tashish vaqt oladi. Biz shu vaqtni qaytarib beramiz: siz aytasiz — biz yetkazamiz.",
+            "Mahsulotlarni bevosita bozor va doʻkonlardan olamiz, shuning uchun narx ham, yangilik ham nazoratda.",
+          ],
+        },
+        {
+          heading: "Rekvizitlar",
+          body: ["{{YURIDIK_NOM}}", "{{STIR}}", "{{YURIDIK_MANZIL}}"],
+        },
+      ],
+    },
+    faq: {
+      title: "Koʻp beriladigan savollar",
+      intro: "Buyurtma, toʻlov va yetkazib berish boʻyicha eng koʻp soʻraladiganlar.",
+      blocks: [
+        {
+          heading: "Yetkazib berish qancha vaqt oladi?",
+          body: [
+            "Buyurtma qabul qilingandan keyin yigʻish darhol boshlanadi. Aniq vaqt manzilingiz va bandlikka qarab ilovada koʻrsatiladi.",
+          ],
+        },
+        {
+          heading: "Qanday toʻlash mumkin?",
+          body: [
+            "Click, Payme, Uzum Bank, Humo va Uzcard orqali yoki kuryerga naqd pul bilan.",
+          ],
+        },
+        {
+          heading: "Mahsulot yoqmasa nima boʻladi?",
+          body: [
+            "Kuryerga oʻsha yerda qaytarasiz. Uning summasi buyurtmadan chegiriladi yoki toʻlov usulingizga qaytariladi.",
+          ],
+        },
+        {
+          heading: "AI yordamchi qanday ishlaydi?",
+          body: [
+            "Mikrofonni bosib oʻz tilingizda gapirasiz — u eshitadi, tushunadi va ovoz bilan javob beradi. Savatni oʻzi toʻldiradi va miqdorni hisoblaydi.",
+          ],
+        },
+        {
+          heading: "Qaysi hududlarga yetkazasiz?",
+          body: ["{{YETKAZISH_HUDUDLARI}}"],
+        },
+        {
+          heading: "Restoranim uchun taʼminot kerak. Nima qilay?",
+          body: [
+            "Bosh sahifadagi «Biznes uchun taʼminot» boʻlimidan ariza qoldiring — menejerimiz ish kuni ichida bogʻlanadi.",
+          ],
+        },
+      ],
+    },
+    delivery: {
+      title: "Yetkazib berish shartlari",
+      intro: "Buyurtma qabul qilinganidan eshigingizgacha boʻlgan yoʻlning qoidalari.",
+      blocks: [
+        {
+          heading: "Qanday ishlaydi",
+          body: [
+            "Buyurtma tasdiqlangach yigʻish boshlanadi. Mahsulotlar tayyor boʻlgach kuryer yoʻlga chiqadi va uni ilovadagi xaritada real vaqtda kuzatib turasiz.",
+          ],
+        },
+        {
+          heading: "Ish vaqti va muddat",
+          body: ["{{ISH_VAQTI}}", "{{OʻRTACHA_MUDDAT}}"],
+        },
+        {
+          heading: "Narx va minimal buyurtma",
+          body: ["{{YETKAZISH_NARXI}}", "{{MINIMAL_BUYURTMA}}"],
+        },
+        {
+          heading: "Xizmat hududi",
+          body: ["{{YETKAZISH_HUDUDLARI}}"],
+        },
+      ],
+    },
+    payment: {
+      title: "Toʻlov va qaytarish",
+      intro: "Qanday toʻlash mumkin va mahsulot yoqmasa nima qilish kerak.",
+      blocks: [
+        {
+          heading: "Toʻlov usullari",
+          body: [
+            "Click, Payme, Uzum Bank, Humo va Uzcard kartalari bilan ilovada toʻlaysiz. Naqd pulni kuryerga topshirish ham mumkin.",
+          ],
+        },
+        {
+          heading: "Yangilik kafolati",
+          body: [
+            "Kuryer keltirgan mahsulot sizga yoqmasa — oʻsha yerda qaytarasiz, sababini tushuntirish shart emas.",
+          ],
+        },
+        {
+          heading: "Pul qaytarish",
+          body: [
+            "Qaytarilgan mahsulot summasi buyurtmadan chegiriladi. Agar toʻlov allaqachon amalga oshirilgan boʻlsa, mablagʻ toʻlov usulingizga qaytariladi.",
+            "{{QAYTARISH_MUDDATI}}",
+          ],
+        },
+      ],
+    },
+    contact: {
+      title: "Aloqa",
+      intro: "Savolingiz bormi yoki hamkorlik taklif qilmoqchimisiz — bogʻlaning.",
+      phonesLabel: "Telefon",
+      emailLabel: "Elektron pochta",
+      socialsLabel: "Ijtimoiy tarmoqlar",
+      addressLabel: "Manzil",
+      businessTitle: "Biznes uchun taʼminot",
+      businessText:
+        "Restoran, kafe, mehmonxona yoki maktabingiz uchun ulgurji taʼminot kerakmi? Ariza qoldiring — menejerimiz ish kuni ichida bogʻlanadi.",
+      businessCta: "Ariza qoldirish",
+    },
+  },
+
   footer: {
     tagline: "Bozor mahsulotlari — bir soʻz bilan.",
     columns: {
@@ -330,25 +601,23 @@ export const uz = {
           { label: "AI yordamchi", href: "#ai" },
           { label: "Qanday ishlaydi", href: "#how" },
           { label: "Ilova ekranlari", href: "#screens" },
-          { label: "Biznes uchun taʼminot", href: "#business" },
+          { label: "Biznes uchun taʼminot", href: "/business" },
         ],
       },
       company: {
         title: "Kompaniya",
         links: [
-          { label: "Biz haqimizda", href: "#" },
-          { label: "Hamkorlik", href: "#partner" },
-          { label: "Vakansiyalar", href: "#" },
-          { label: "Matbuot uchun", href: "#" },
+          { label: "Biz haqimizda", href: "/about" },
+          { label: "Kuryer boʻlish", href: "#partner" },
+          { label: "Aloqa", href: "/contact" },
         ],
       },
       help: {
         title: "Yordam",
         links: [
-          { label: "Koʻp beriladigan savollar", href: "#" },
-          { label: "Yetkazib berish shartlari", href: "#" },
-          { label: "Toʻlov va qaytarish", href: "#" },
-          { label: "Aloqa", href: "#" },
+          { label: "Koʻp beriladigan savollar", href: "/faq" },
+          { label: "Yetkazib berish shartlari", href: "/delivery" },
+          { label: "Toʻlov va qaytarish", href: "/payment" },
         ],
       },
       legal: {

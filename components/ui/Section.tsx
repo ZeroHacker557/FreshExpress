@@ -104,7 +104,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "scroll-mt-24 py-section lg:py-section-lg",
+        "scroll-mt-32 py-section lg:py-section-lg",
         tones[tone],
         className,
       )}

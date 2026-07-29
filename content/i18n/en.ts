@@ -21,16 +21,23 @@ export const en: Dict = {
     placeholder: "Needs to be filled in",
     demo: "Demo",
     scroll: "Scroll",
+    switcher: {
+      label: "Site section",
+      app: "Our app",
+      appShort: "App",
+      business: "Restaurants & business",
+      businessShort: "Business",
+    },
     appStore: "Download on the App Store",
     googlePlay: "Get it on Google Play",
   },
 
   nav: {
-    features: "Features",
     ai: "AI assistant",
     how: "How it works",
+    features: "Features",
     business: "For business",
-    partner: "Partners",
+    partner: "Couriers",
   },
 
   hero: {
@@ -73,9 +80,9 @@ export const en: Dict = {
       },
     ],
     voice: {
-      recording: "Listening…",
-      label: "Voice message",
-      replyHint: "Answers out loud",
+      assistantRole: "your assistant",
+      ready: "Voice ready",
+      composer: "Write a message",
     },
     greeting: "Hello! What do you need today?",
     tryLabel: "Try it:",
@@ -89,10 +96,10 @@ export const en: Dict = {
         reply:
           "Here is a list for plov for six. I picked the rice and carrots from today’s delivery.",
         items: [
-          { name: "Devzira rice", qty: "2 kg" },
-          { name: "Beef", qty: "1 kg" },
-          { name: "Carrots", qty: "1.5 kg" },
-          { name: "Onions", qty: "1 kg" },
+          { name: "Devzira rice", qty: "2 kg", price: "28 000" },
+          { name: "Beef", qty: "1 kg", price: "95 000" },
+          { name: "Carrots", qty: "1.5 kg", price: "8 500" },
+          { name: "Onions", qty: "1 kg", price: "6 000" },
         ],
         toast: "4 items added to the basket",
       },
@@ -103,10 +110,10 @@ export const en: Dict = {
         reply:
           "Your list for breakfasts, lunches and dinners is ready. Perishables are listed separately.",
         items: [
-          { name: "Eggs", qty: "20 pcs" },
-          { name: "Milk", qty: "3 l" },
-          { name: "Chicken breast", qty: "2 kg" },
-          { name: "Tomatoes", qty: "2 kg" },
+          { name: "Eggs", qty: "20 pcs", price: "32 000" },
+          { name: "Milk", qty: "3 l", price: "36 000" },
+          { name: "Chicken breast", qty: "2 kg", price: "78 000" },
+          { name: "Tomatoes", qty: "2 kg", price: "28 000" },
         ],
         toast: "18 items added to the basket",
       },
@@ -117,9 +124,9 @@ export const en: Dict = {
         reply:
           "I compared prices at nearby shops and swapped 3 items for cheaper alternatives.",
         items: [
-          { name: "Cottonseed oil", qty: "5 l" },
-          { name: "Flour, premium", qty: "10 kg" },
-          { name: "Sugar", qty: "2 kg" },
+          { name: "Cottonseed oil", qty: "5 l", price: "89 000" },
+          { name: "Flour, premium", qty: "10 kg", price: "62 000" },
+          { name: "Sugar", qty: "2 kg", price: "24 000" },
         ],
         toast: "Basket updated",
       },
@@ -172,19 +179,27 @@ export const en: Dict = {
 
   how: {
     eyebrow: "How it works",
-    title: "Three steps, that’s it",
+    title: "Five steps, that’s it",
     steps: [
       {
-        title: "Choose",
-        text: "Open a category or type the product name into search.",
+        title: "Sign up",
+        text: "Logging in with your phone number takes about a minute.",
       },
       {
-        title: "The AI helps",
-        text: "Forgot something? Tell the assistant — it fills the list in for you.",
+        title: "Pick a category",
+        text: "From produce to household basics — all in one place.",
       },
       {
-        title: "To your door",
-        text: "The courier sets off and you follow them live on the map.",
+        title: "Talk to the AI",
+        text: "Say it out loud and the assistant fills the basket for you.",
+      },
+      {
+        title: "Place the order",
+        text: "Choose an address and a payment method, then confirm.",
+      },
+      {
+        title: "At your door",
+        text: "The courier sets off and you follow them on the map.",
       },
     ],
   },
@@ -257,6 +272,132 @@ export const en: Dict = {
     ],
     clientsLabel: "Who we supply",
     note: "We review each application and get in touch within one working day.",
+    meta: {
+      title: "Supply for restaurants and business",
+      description:
+        "We supply restaurants, cafés, hotels, private schools and other businesses with stock every day. Wholesale pricing, scheduled delivery, a proper contract.",
+    },
+    nav: {
+      supply: "What we supply",
+      clients: "Clients",
+      how: "How we work",
+      why: "Why us",
+      about: "About us",
+    },
+    heroBadges: ["Delivered every day", "Wholesale pricing", "Proper contract"],
+    supply: {
+      eyebrow: "What we supply",
+      title: "Everything your kitchen runs on",
+      sub: "One supplier, one invoice, one delivery. No more chasing ten different vendors.",
+      items: [
+        {
+          title: "Fruit and vegetables",
+          text: "From the market every morning, in the volume you need — crates or sacks.",
+        },
+        {
+          title: "Meat and fish",
+          text: "Straight from the butcher, moved in refrigerated transport.",
+        },
+        {
+          title: "Dairy",
+          text: "Milk, cream, cottage cheese, cheese and butter — the cold chain never breaks.",
+        },
+        {
+          title: "Bread and flour",
+          text: "Tandoor bread, lavash, flour and ready-made dough.",
+        },
+        {
+          title: "Dry goods",
+          text: "Rice, pasta, oil, sugar and spices — by the sack and by the case.",
+        },
+        {
+          title: "Drinks",
+          text: "Water, juice and soft drinks — by the case, at warehouse prices.",
+        },
+        {
+          title: "Household and cleaning",
+          text: "Napkins, bags, cleaning products and disposable tableware.",
+        },
+        {
+          title: "Not on the list?",
+          text: "Tell us and we will find it. For regular clients we source one-off items too.",
+        },
+      ],
+    },
+    clients: {
+      eyebrow: "Our clients",
+      title: "Not just restaurants",
+      sub: "We work with any organisation that runs a kitchen — from a small teahouse to a hotel.",
+    },
+    howSupply: {
+      eyebrow: "The process",
+      title: "From application to first delivery",
+      steps: [
+        {
+          title: "You send an application",
+          text: "Fill in the form, or simply call us.",
+        },
+        {
+          title: "We send prices",
+          text: "A manager gets in touch with a price list built around your volume.",
+        },
+        {
+          title: "We sign a contract",
+          text: "A proper contract, payment terms and the paperwork agreed up front.",
+        },
+        {
+          title: "We agree a schedule",
+          text: "You tell us which days and what time works for your kitchen.",
+        },
+        {
+          title: "We deliver",
+          text: "At the agreed time, documents included. After that it runs itself.",
+        },
+      ],
+    },
+    why: {
+      eyebrow: "Why Fresh Express",
+      title: "Supply should be easy to manage",
+      items: [
+        {
+          title: "One number, one account",
+          text: "One supplier and one invoice instead of ten separate vendors.",
+        },
+        {
+          title: "Volume-based pricing",
+          text: "The more you order the lower the price — written into the contract.",
+        },
+        {
+          title: "Proper paperwork",
+          text: "Contract, invoice and the full set of documents your accountant needs.",
+        },
+        {
+          title: "Morning delivery",
+          text: "We arrive before service starts, so the kitchen is never waiting.",
+        },
+        {
+          title: "Freshness under control",
+          text: "If something is not up to standard, hand it back on the spot.",
+        },
+        {
+          title: "A named manager",
+          text: "You deal with one person and never explain yourself twice.",
+        },
+      ],
+    },
+    about: {
+      eyebrow: "About us",
+      title: "Supply is a business of its own",
+      body: [
+        "Fresh Express runs two lines of business. The first is the consumer app. The second — the one you are looking at — is wholesale supply for companies. Separate teams, separate logistics.",
+        "We source directly from the bazaars and from producers. There are no extra middlemen, so both the price and the quality stay under our control.",
+        "Restaurants, cafés, hotels, private schools and catering kitchens work with us today — you saw their logos above.",
+      ],
+    },
+    finalCta: {
+      title: "Apply today, and know your prices tomorrow",
+      sub: "Our manager will be in touch within one working day with a price list.",
+    },
     form: {
       title: "Send an application",
       sub: "Fill in the form and our manager will get in touch with a price list.",
@@ -313,6 +454,135 @@ export const en: Dict = {
       "A phone showing the Fresh Express app, surrounded by a tomato, a carrot, milk and other fresh produce",
   },
 
+  pages: {
+    about: {
+      title: "About us",
+      intro:
+        "Fresh Express runs two lines of business: a consumer delivery app, and wholesale supply for other companies.",
+      blocks: [
+        {
+          heading: "What we do",
+          body: [
+            "Through our app people order groceries from bazaars and neighbourhood shops. The app has an AI assistant — you talk to it out loud in your own language and it fills the basket and places the order.",
+            "We also supply restaurants, cafés, hotels, private schools and other businesses at wholesale prices. That side of the company runs independently of the app.",
+          ],
+        },
+        {
+          heading: "Why Fresh Express",
+          body: [
+            "Going to the market, comparing prices and carrying it all home takes time. We give that time back: you say what you need, we bring it.",
+            "We source directly from the bazaars and shops, so both the price and the freshness stay under our control.",
+          ],
+        },
+        {
+          heading: "Company details",
+          body: ["{{LEGAL_NAME}}", "{{TAX_ID}}", "{{REGISTERED_ADDRESS}}"],
+        },
+      ],
+    },
+    faq: {
+      title: "Frequently asked questions",
+      intro: "The questions we get most often about ordering, payment and delivery.",
+      blocks: [
+        {
+          heading: "How long does delivery take?",
+          body: [
+            "Picking starts the moment your order is placed. The exact time depends on your address and how busy we are, and is shown in the app.",
+          ],
+        },
+        {
+          heading: "How can I pay?",
+          body: [
+            "With Click, Payme, Uzum Bank, Humo and Uzcard — or cash to the courier.",
+          ],
+        },
+        {
+          heading: "What if I do not like an item?",
+          body: [
+            "Hand it back to the courier on the spot. Its cost is deducted from the order or refunded to your payment method.",
+          ],
+        },
+        {
+          heading: "How does the AI assistant work?",
+          body: [
+            "Hold the mic and speak in your own language — it hears you, understands and answers out loud. It fills the basket and works out the quantities itself.",
+          ],
+        },
+        {
+          heading: "Which areas do you deliver to?",
+          body: ["{{DELIVERY_AREAS}}"],
+        },
+        {
+          heading: "I need supply for my restaurant. What now?",
+          body: [
+            "Send an application from the “Supply for business” section on the home page — our manager will be in touch within one working day.",
+          ],
+        },
+      ],
+    },
+    delivery: {
+      title: "Delivery terms",
+      intro: "The rules for the journey from a placed order to your door.",
+      blocks: [
+        {
+          heading: "How it works",
+          body: [
+            "Once your order is confirmed, picking begins. When it is ready the courier sets off and you follow them live on the map in the app.",
+          ],
+        },
+        {
+          heading: "Hours and timing",
+          body: ["{{OPENING_HOURS}}", "{{AVERAGE_TIME}}"],
+        },
+        {
+          heading: "Cost and minimum order",
+          body: ["{{DELIVERY_FEE}}", "{{MINIMUM_ORDER}}"],
+        },
+        {
+          heading: "Service area",
+          body: ["{{DELIVERY_AREAS}}"],
+        },
+      ],
+    },
+    payment: {
+      title: "Payment and refunds",
+      intro: "How you can pay, and what happens if something is not right.",
+      blocks: [
+        {
+          heading: "Payment methods",
+          body: [
+            "Pay in the app with Click, Payme, Uzum Bank, Humo or Uzcard. You can also hand cash to the courier.",
+          ],
+        },
+        {
+          heading: "Freshness guarantee",
+          body: [
+            "If an item the courier brings is not right, hand it back on the spot — you do not have to explain why.",
+          ],
+        },
+        {
+          heading: "Refunds",
+          body: [
+            "The cost of a returned item is deducted from the order. If payment has already gone through, the money is returned to your payment method.",
+            "{{REFUND_WINDOW}}",
+          ],
+        },
+      ],
+    },
+    contact: {
+      title: "Contact",
+      intro: "Got a question, or want to work with us? Get in touch.",
+      phonesLabel: "Phone",
+      emailLabel: "E-mail",
+      socialsLabel: "Social media",
+      addressLabel: "Address",
+      businessTitle: "Supply for business",
+      businessText:
+        "Need wholesale supply for a restaurant, café, hotel or school? Send an application and our manager will be in touch within one working day.",
+      businessCta: "Send an application",
+    },
+  },
+
   footer: {
     tagline: "Market groceries — in a word.",
     columns: {
@@ -323,25 +593,23 @@ export const en: Dict = {
           { label: "AI assistant", href: "#ai" },
           { label: "How it works", href: "#how" },
           { label: "App screens", href: "#screens" },
-          { label: "Supply for business", href: "#business" },
+          { label: "Supply for business", href: "/business" },
         ],
       },
       company: {
         title: "Company",
         links: [
-          { label: "About us", href: "#" },
-          { label: "Partners", href: "#partner" },
-          { label: "Careers", href: "#" },
-          { label: "Press", href: "#" },
+          { label: "About us", href: "/about" },
+          { label: "Become a courier", href: "#partner" },
+          { label: "Contact", href: "/contact" },
         ],
       },
       help: {
         title: "Help",
         links: [
-          { label: "FAQ", href: "#" },
-          { label: "Delivery terms", href: "#" },
-          { label: "Payment & refunds", href: "#" },
-          { label: "Contact", href: "#" },
+          { label: "FAQ", href: "/faq" },
+          { label: "Delivery terms", href: "/delivery" },
+          { label: "Payment & refunds", href: "/payment" },
         ],
       },
       legal: {

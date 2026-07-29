@@ -6,9 +6,12 @@ import { cn } from "@/lib/cn";
 /** Manual light/dark switch. Falls back to the OS preference until used. */
 export function ThemeToggle({
   label,
+  overDark = false,
   className,
 }: {
   label: string;
+  /** Light-on-dark when sitting over the business hero. */
+  overDark?: boolean;
   className?: string;
 }) {
   const [dark, setDark] = useState<boolean | null>(null);
@@ -35,8 +38,11 @@ export function ThemeToggle({
       aria-label={label}
       aria-pressed={dark ?? false}
       className={cn(
-        "grid size-11 place-items-center rounded-full text-body",
-        "transition-colors duration-150 hover:bg-ink/6 dark:hover:bg-white/10",
+        "grid size-11 place-items-center rounded-full",
+        "transition-colors duration-150",
+        overDark
+          ? "text-cream hover:bg-white/10"
+          : "text-body hover:bg-ink/6 dark:hover:bg-white/10",
         className,
       )}
     >

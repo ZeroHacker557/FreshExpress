@@ -3,13 +3,11 @@ import { SITE_URL, STORE } from "@/content/site";
 import { getQrSvg } from "@/lib/qr";
 
 import { Hero } from "@/components/hero/Hero";
-import { TrustStrip } from "@/components/trust/TrustStrip";
 import { AiSection } from "@/components/ai/AiSection";
 import { Categories } from "@/components/categories/Categories";
 import { HowItWorks } from "@/components/how/HowItWorks";
 import { Features } from "@/components/features/Features";
 import { Screens } from "@/components/screens/Screens";
-import { BusinessSupply } from "@/components/business/BusinessSupply";
 import { PartnerBand } from "@/components/partner/PartnerBand";
 import { FinalCta } from "@/components/cta/FinalCta";
 
@@ -66,13 +64,11 @@ export default async function HomePage({
       />
 
       <Hero d={d} />
-      <TrustStrip d={d} />
       <AiSection d={d} />
       <Categories d={d} />
       <HowItWorks d={d} />
       <Features d={d} />
       <Screens d={d} />
-      <BusinessSupply d={d} locale={path} />
       <PartnerBand d={d} qrSvg={qrSvg} />
       <FinalCta d={d} qrSvg={qrSvg} />
     </>

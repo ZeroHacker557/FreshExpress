@@ -18,7 +18,7 @@ export function LegalPage({
   const [token, ...rest] = body.split(" — ");
 
   return (
-    <article className="grain pt-36 pb-section lg:pt-44 lg:pb-section-lg">
+    <article className="grain pt-40 pb-section lg:pt-46 lg:pb-section-lg">
       <div className="container-page max-w-3xl">
         <Reveal>
           <h1 className="text-d2">{title}</h1>

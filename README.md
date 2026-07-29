@@ -6,7 +6,9 @@ default language, with Russian and English.
 
 - **Stack:** Next.js 15 (App Router) · TypeScript (strict) · Tailwind CSS v4 · Motion
 - **Rendering:** fully static (SSG) for all 9 content pages
-- **Sections:** hero · trust marquee · AI demo · categories · how it works · features · app screens · B2B supply (form) · courier band · download CTA
+- **Two sites, one shell.** A mode switcher in the header moves between them:
+  - `/[locale]` — the consumer app (default): hero · AI demo · categories · 5 steps · features · app screens · courier band · download CTA
+  - `/[locale]/business` — the wholesale supply arm: hero · catalogue · clients + partner logos · process · why us · about · application form
 - **Deploy target:** Vercel
 
 ```bash
@@ -45,7 +47,9 @@ you exactly what is missing in the other two.
 
 ```
 app/
-  [locale]/          root layout (owns <html lang>), page, privacy, terms, 404, OG image
+  [locale]/          root layout (owns <html lang>), home, 404, OG image
+                     business (the B2B landing, its own nav + sections)
+                     about · faq · delivery · payment · contact · privacy · terms
   globals.css        the entire design-token layer
   global-not-found.tsx  404 for URLs with no locale segment
   icon.tsx apple-icon.tsx manifest.ts robots.ts sitemap.ts
@@ -53,6 +57,7 @@ components/
   ui/                shared primitives (Button, PhoneFrame, Produce, Token, …)
   header/ hero/ trust/ ai/ categories/ how/ features/
   screens/ business/ partner/ cta/ footer/ legal/
+                     business/ holds the whole B2B landing
 content/             copy, config, asset URLs, regions, business types
 lib/                 helpers (platform detection, QR generation, cn)
 ```
@@ -89,6 +94,14 @@ them all.
 | --- | --- |
 | `{{MAXFIYLIK_SIYOSATI_MATNI}}` | Privacy policy body — must be written by a legal adviser |
 | `{{OMMAVIY_OFERTA_MATNI}}` | Public offer body — same |
+
+### Footer pages (`pages` in `content/i18n/*.ts`)
+
+The five standalone pages carry real copy, except for the commercial and legal
+specifics nobody has supplied yet — those render as marked chips:
+`{{YURIDIK_NOM}}`, `{{STIR}}`, `{{YURIDIK_MANZIL}}`, `{{ISH_VAQTI}}`,
+`{{OʻRTACHA_MUDDAT}}`, `{{YETKAZISH_NARXI}}`, `{{MINIMAL_BUYURTMA}}`,
+`{{YETKAZISH_HUDUDLARI}}`, `{{QAYTARISH_MUDDATI}}` (and their RU/EN twins).
 
 ### Elsewhere
 
@@ -131,12 +144,20 @@ in `components/partner/PartnerBand.tsx`.
 
 ---
 
-## B2B supply application form
+## The B2B supply site
 
-`#business` is the wholesale side of the company and is **independent of the
-consumer app**: Fresh Express supplies stock to restaurants, cafés, hotels,
-private schools, catering kitchens and shops. Keep the copy off the app — a
-visitor here is a buyer, not an app user.
+`/[locale]/business` is the wholesale side of the company and is **independent
+of the consumer app**: Fresh Express supplies stock to restaurants, cafés,
+hotels, private schools, catering kitchens and shops. Keep the copy off the app
+— a visitor here is a buyer, not an app user.
+
+It is a separate landing with its own navigation. `Header` picks its variant
+from the URL, so no prop threading is needed. All of its copy lives under
+`business` in `content/i18n/*.ts`.
+
+**Section anchors** use `components/ui/AnchorLink.tsx`: on the page that owns
+the anchor it stays a bare `#hash`, everywhere else it becomes `/uz/...#hash`.
+Without it, a nav link on a footer page silently does nothing.
 
 The form collects applications and delivers them to Telegram. Nothing is stored:
 it posts to a Server Action (`app/actions/business-application.ts`) which

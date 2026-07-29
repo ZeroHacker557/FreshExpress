@@ -10,7 +10,7 @@ export function PartnerBand({ d, qrSvg }: { d: Dict; qrSvg: string }) {
   return (
     <section
       id="partner"
-      className="scroll-mt-24 bg-surface py-section lg:py-section-lg"
+      className="scroll-mt-32 bg-surface py-section lg:py-section-lg"
     >
       <div className="container-page">
         <Reveal>

@@ -26,7 +26,7 @@ export function Screens({ d }: { d: Dict }) {
   return (
     <section
       id="screens"
-      className="scroll-mt-24 overflow-hidden bg-surface-raised py-section lg:py-section-lg"
+      className="scroll-mt-32 overflow-hidden bg-surface-raised py-section lg:py-section-lg"
     >
       <div className="container-page">
         <SectionHeader

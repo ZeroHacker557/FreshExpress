@@ -5,6 +5,7 @@ import { Logo } from "@/components/ui/Logo";
 import { StoreButtons } from "@/components/ui/StoreButtons";
 import { Token, isToken } from "@/components/ui/Token";
 import { LangSwitcher } from "@/components/header/LangSwitcher";
+import { AnchorLink } from "@/components/ui/AnchorLink";
 
 const SOCIALS = [
   {
@@ -23,6 +24,9 @@ const SOCIALS = [
     d: "M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8A26 26 0 0 0 2 12c0 1.6.1 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.3-1.6.4-3.2.4-4.8s-.1-3.2-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z",
   },
 ];
+
+const LINK =
+  "text-[0.9375rem] text-body/80 transition-colors hover:text-green-deep dark:hover:text-green";
 
 export function Footer({ d, locale }: { d: Dict; locale: Locale }) {
   const columns = [
@@ -62,17 +66,20 @@ export function Footer({ d, locale }: { d: Dict; locale: Locale }) {
                       {link.href.startsWith("/") ? (
                         <Link
                           href={`/${locale}${link.href}`}
-                          className="text-[0.9375rem] text-body/80 transition-colors hover:text-green-deep dark:hover:text-green"
+                          className={LINK}
                         >
                           {link.label}
                         </Link>
                       ) : (
-                        <a
-                          href={link.href}
-                          className="text-[0.9375rem] text-body/80 transition-colors hover:text-green-deep dark:hover:text-green"
+                        // Section anchors: from a footer page these have to
+                        // navigate home first, not sit on a dead `#hash`.
+                        <AnchorLink
+                          locale={locale}
+                          hash={link.href}
+                          className={LINK}
                         >
                           {link.label}
-                        </a>
+                        </AnchorLink>
                       )}
                     </li>
                   ))}

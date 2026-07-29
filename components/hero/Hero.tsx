@@ -14,7 +14,7 @@ export function Hero({ d }: { d: Dict }) {
   ];
 
   return (
-    <section className="grain relative overflow-hidden pt-26 pb-14 lg:pt-30 lg:pb-18">
+    <section className="grain relative overflow-hidden pt-34 pb-14 lg:pt-38 lg:pb-18">
       <div className="container-page grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-6">
           <Reveal>

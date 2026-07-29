@@ -8,7 +8,7 @@ export function AiSection({ d }: { d: Dict }) {
   return (
     <section
       id="ai"
-      className="relative scroll-mt-24 overflow-hidden bg-green-ink py-section text-cream lg:py-section-lg dark:bg-[#06120c]"
+      className="relative scroll-mt-32 overflow-hidden bg-green-ink py-section text-cream lg:py-section-lg dark:bg-[#06120c]"
     >
       {/* soft light from the top-right */}
       <div
