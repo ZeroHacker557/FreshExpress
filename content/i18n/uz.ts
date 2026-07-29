@@ -89,6 +89,7 @@ export const uz = {
       assistantRole: "sizning yordamchingiz",
       ready: "Ovoz tayyor",
       composer: "Xabar yozish",
+      pause: "Toʻxtatib turish", resume: "Davom ettirish",
     },
     greeting: "Assalomu alaykum! Bugun nima kerak?",
     tryLabel: "Sinab koʻring:",

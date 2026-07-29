@@ -83,6 +83,7 @@ export const en: Dict = {
       assistantRole: "your assistant",
       ready: "Voice ready",
       composer: "Write a message",
+      pause: "Pause", resume: "Play",
     },
     greeting: "Hello! What do you need today?",
     tryLabel: "Try it:",

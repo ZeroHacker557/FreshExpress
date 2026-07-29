@@ -65,6 +65,11 @@ export function ChatDemo({ d }: { d: Dict }) {
 
   const [index, setIndex] = useState(0);
   const [step, setStep] = useState(0);
+  /** Tap the phone to pause; tap again to resume from where the timeline was.
+   *  Using a ref means the running timer sees the fresh value even after a
+   *  re-render — the pause effect stops firing new ones, and the resume effect
+   *  re-runs and schedules the next one from the current step. */
+  const [paused, setPaused] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const script = scripts[index];
@@ -76,12 +81,16 @@ export function ChatDemo({ d }: { d: Dict }) {
       return;
     }
     setStep(0);
-    const t = window.setTimeout(() => setStep(1), 1900);
-    return () => clearTimeout(t);
   }, [script.id, reduced]);
 
   useEffect(() => {
-    if (reduced || step === 0) return;
+    if (reduced || paused) return;
+
+    // step === 0 → recording; the first hand-off waits a beat before "sending"
+    if (step === 0) {
+      const t = window.setTimeout(() => setStep(1), 1900);
+      return () => clearTimeout(t);
+    }
 
     if (step >= 5) {
       const t = window.setTimeout(
@@ -93,7 +102,7 @@ export function ChatDemo({ d }: { d: Dict }) {
 
     const t = window.setTimeout(() => setStep((s) => s + 1), STEP_DELAYS[step]);
     return () => clearTimeout(t);
-  }, [step, reduced, scripts.length]);
+  }, [step, reduced, scripts.length, paused]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -114,11 +123,26 @@ export function ChatDemo({ d }: { d: Dict }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <PhoneFrame
-        className="mx-auto w-full max-w-[14.5rem] sm:max-w-[16.5rem]"
-        screenClassName="bg-white"
+      {/* Whole phone is a play/pause toggle. `role="button"` and a keyboard
+          handler let it work without a mouse; PhoneFrame stays a <div>. */}
+      <div
+        role="button"
+        tabIndex={reduced ? -1 : 0}
+        aria-pressed={paused}
+        aria-label={paused ? d.ai.voice.resume : d.ai.voice.pause}
+        onClick={() => !reduced && setPaused((v) => !v)}
+        onKeyDown={(e) => {
+          if (reduced) return;
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            setPaused((v) => !v);
+          }
+        }}
+        className="group relative mx-auto w-full max-w-[14.5rem] cursor-pointer sm:max-w-[16.5rem]"
+        data-analytics={paused ? "chat-resume" : "chat-pause"}
       >
-        <div className="flex h-full flex-col" style={{ background: APP.screen }}>
+        <PhoneFrame screenClassName="bg-white">
+          <div className="flex h-full flex-col" style={{ background: APP.screen }}>
           <div style={{ background: APP.surface }}>
             <StatusBar />
           </div>
@@ -383,7 +407,32 @@ export function ChatDemo({ d }: { d: Dict }) {
             </span>
           </div>
         </div>
-      </PhoneFrame>
+        </PhoneFrame>
+
+        {/* Play / pause overlay. Visible while paused, and briefly on hover so
+            the affordance is clear without covering the demo when it is running. */}
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute top-1/2 left-1/2 z-10 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-white shadow-lift backdrop-blur-sm",
+            "transition-opacity duration-200",
+            paused
+              ? "bg-black/55 opacity-100"
+              : "bg-black/35 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100",
+          )}
+        >
+          {paused ? (
+            <svg viewBox="0 0 24 24" className="size-6 translate-x-0.5" fill="currentColor">
+              <path d="M8 5v14l11-7L8 5Z" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" className="size-6" fill="currentColor">
+              <rect x="6" y="5" width="4" height="14" rx="1" />
+              <rect x="14" y="5" width="4" height="14" rx="1" />
+            </svg>
+          )}
+        </span>
+      </div>
 
       {/* prompt chips */}
       <div className="flex flex-col items-center gap-2.5">

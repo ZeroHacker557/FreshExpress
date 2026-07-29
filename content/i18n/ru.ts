@@ -83,6 +83,7 @@ export const ru: Dict = {
       assistantRole: "ваш помощник",
       ready: "Голосовое готово",
       composer: "Написать сообщение",
+      pause: "Пауза", resume: "Продолжить",
     },
     greeting: "Здравствуйте! Что нужно сегодня?",
     tryLabel: "Попробуйте:",
