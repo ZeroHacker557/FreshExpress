@@ -17,7 +17,7 @@ type TileProps = {
   index: number;
 };
 
-function Tile({ title, note, src, className, sizes, Icon, index }: TileProps) {
+function Tile({ title, note, src, className, sizes, index }: TileProps) {
   return (
     <Reveal index={index} className={cn(className, "h-full")}>
       <article className="group relative h-full overflow-hidden rounded-tile bg-green-deep">
@@ -27,12 +27,6 @@ function Tile({ title, note, src, className, sizes, Icon, index }: TileProps) {
           fill
           sizes={sizes}
           className="object-cover transition-transform duration-500 ease-(--ease-brand) group-hover:scale-[1.04]"
-        />
-        {/* Readability gradient for the title/note, not a colour treatment —
-            the photography is real and needs none. */}
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"
         />
 
         <div className="absolute inset-x-0 bottom-0 p-5">
