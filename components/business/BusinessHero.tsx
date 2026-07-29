@@ -1,4 +1,3 @@
-import { Salad, Donut, Leaf, Carrot } from "lucide-react";
 import Image from "next/image";
 import type { Dict } from "@/content/i18n";
 import type { Locale } from "@/content/site";
@@ -25,24 +24,6 @@ export function BusinessHero({ d, locale }: { d: Dict; locale: Locale }) {
             "radial-gradient(circle, color-mix(in oklab, var(--color-lime) 30%, transparent) 0%, transparent 65%)",
         }}
       />
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <Salad
-          className="floaty absolute top-[18%] right-[6%] size-16 opacity-25 text-cream lg:size-20"
-          style={{ animationDelay: "-1.2s" }}
-        />
-        <Carrot
-          className="floaty absolute right-[22%] bottom-[12%] size-14 opacity-20 text-cream lg:size-16"
-          style={{ animationDelay: "-3.4s" }}
-        />
-        <Leaf
-          className="floaty absolute bottom-[26%] left-[4%] size-12 opacity-20 text-cream lg:size-14"
-          style={{ animationDelay: "-2.2s" }}
-        />
-        <Donut
-          className="floaty absolute top-[12%] left-[16%] size-12 opacity-15 text-cream lg:size-16"
-          style={{ animationDelay: "-4.6s" }}
-        />
-      </div>
 
       <div className="container-page relative grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">

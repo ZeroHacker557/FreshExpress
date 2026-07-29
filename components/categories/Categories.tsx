@@ -35,13 +35,6 @@ function Tile({ title, note, src, className, sizes, Icon, index }: TileProps) {
           className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"
         />
 
-        {/* A plate behind the mark so the green illustration reads against
-            any photo, light or dark. Hidden on mobile: the tiles are too
-            small there for a 56px badge not to look like clutter. */}
-        <span className="absolute top-4 right-4 hidden size-14 place-items-center rounded-2xl bg-cream/92 shadow-[0_12px_24px_-10px_rgb(7_59_34/0.6)] backdrop-blur-sm transition-transform duration-500 ease-(--ease-brand) group-hover:-translate-y-1 sm:grid">
-          <Icon className="size-9" />
-        </span>
-
         <div className="absolute inset-x-0 bottom-0 p-5">
           <h3 className="font-display text-[1.25rem] leading-tight font-semibold tracking-[-0.02em] text-cream">
             {title}
@@ -63,42 +56,42 @@ export function Categories({ d }: { d: Dict }) {
       ...c.produce,
       src: CATEGORY_IMAGES.produce,
       Icon: Pepper,
-      className: "lg:col-span-5 lg:row-span-2",
-      sizes: "(max-width: 1024px) 100vw, 40vw",
+      className: "col-span-2 row-span-2 lg:col-span-6",
+      sizes: "(max-width: 1024px) 100vw, 50vw",
     },
     {
       ...c.meat,
       src: CATEGORY_IMAGES.meat,
       Icon: Herb,
-      className: "lg:col-span-7",
-      sizes: "(max-width: 1024px) 100vw, 55vw",
+      className: "col-span-2 lg:col-span-6 lg:row-span-1",
+      sizes: "(max-width: 1024px) 100vw, 50vw",
     },
     {
       ...c.dairy,
       src: CATEGORY_IMAGES.dairy,
       Icon: Milk,
-      className: "lg:col-span-4",
-      sizes: "(max-width: 1024px) 100vw, 32vw",
+      className: "col-span-1 lg:col-span-3",
+      sizes: "(max-width: 1024px) 50vw, 25vw",
     },
     {
       ...c.bakery,
       src: CATEGORY_IMAGES.bakery,
       Icon: Non,
-      className: "lg:col-span-3",
-      sizes: "(max-width: 1024px) 100vw, 25vw",
+      className: "col-span-1 lg:col-span-3",
+      sizes: "(max-width: 1024px) 50vw, 25vw",
     },
     {
       ...c.drinks,
       src: CATEGORY_IMAGES.drinks,
       Icon: Lemon,
-      className: "lg:col-span-6",
+      className: "col-span-2 lg:col-span-6",
       sizes: "(max-width: 1024px) 100vw, 48vw",
     },
     {
       ...c.home,
       src: CATEGORY_IMAGES.home,
       Icon: Carrot,
-      className: "lg:col-span-6",
+      className: "col-span-2 lg:col-span-6",
       sizes: "(max-width: 1024px) 100vw, 48vw",
     },
   ];
@@ -115,7 +108,7 @@ export function Categories({ d }: { d: Dict }) {
         <div
           className={cn(
             "mt-10 grid",
-            "grid-cols-2 auto-rows-[8.5rem] gap-3 sm:auto-rows-[10rem] sm:gap-4 lg:grid-cols-12 lg:auto-rows-[9.5rem]",
+            "grid-cols-2 auto-rows-[8.5rem] gap-3 sm:auto-rows-[10rem] sm:gap-4 lg:grid-cols-12 lg:auto-rows-[13.5rem]",
           )}
         >
           {tiles.map((t, i) => (
